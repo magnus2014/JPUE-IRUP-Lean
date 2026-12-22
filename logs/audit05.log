@@ -1,0 +1,213 @@
+'PubLean05.mass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.mass_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.load_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.positive_column_on_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.rejection_unit_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.unit_load_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.unit_support_at_least_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.packing_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.mass_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.mass_lt_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.mass_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.full_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.theta_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.interpolated_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.interpolated_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.interpolated_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.interpolated_increases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.interpolated_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.strict_row_after_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.saturation_forces_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.good_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.complete_to_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.good_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.good_at_penultimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.row_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.row_backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.load_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.load_backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.pair_inter_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.forward_cap_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.backward_cap_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.forward_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.compl_pair_inter_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.backward_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.peripheral_forward_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.peripheral_backward_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.mass_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.direction_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.nonzero_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.events_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.events_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.move_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.move_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.step_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.reduced_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.resEmb_in_frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.resEmb_surj_frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.resSet_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.resX_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.not_frac_zero_or_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.ones_not_frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.residual_mass_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.residual_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.residual_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.extendDirection_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.extendDirection_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.residual_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.residual_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.all_active_of_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.lift_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.lift_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.lift_inter_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.lift_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.obstruction_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.residual_rounding_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.rounding_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.integer_budget_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean02.five_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean02.matched_five_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean02.star_five_red_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean02.star_five_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean02.five_edges_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.useful_of_lt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.high_row_rounds_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.blue_card2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.red_card2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.low_card3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.row_parts_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.allTrip_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.bannedB_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.bannedR_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.blue_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.red_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.low_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.admissible_from_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.color_cover_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.strict_color_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.central_noninteger_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.indexed_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.indexed_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.indexed_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.no_triplet_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.central_noninteger_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.rowMatrix_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.rows_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.indexed_full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.indexed_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.five_system_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.central_each_rejects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.central_even_and_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.even_system_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.forward_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.backward_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.packing_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.packing_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.forward_obstruction_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.backward_obstruction_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.residual_obstruction_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.rounding_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.rounding_six_noninteger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.map_compl_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.P4_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.peripheral_forward_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.peripheral_backward_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.central_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.central_obstruction_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.residual_obstruction_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.vertex_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.reduced_is_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.vertex_residual_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.vertex_exists_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.vertex_signature_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.rational_optimum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.indicator_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.indicator_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.indicator_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.integer_optimum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.optimal_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.sharp_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.sharp_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.sharp_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.sharp_integral_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.sharp_integer_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.sharp_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.sharp_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.cast_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.cast_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.cast_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.rational_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.real_optimum_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.ceil_rat_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.real_optimal_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.realMass_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.realDirection_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.realNonzero_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.realEvents_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.realEvents_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.realMove_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.realMove_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.realVertex_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.real_not_frac_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.vertexMat_row_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.vertexMat_row_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.vertexMat_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.vertex_equations_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.real_vertex_is_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.real_vertex_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.certify_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.certificate_P4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.certificate_P6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.certificate_P6dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.certificate_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.certificate_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.certificate_C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.certificate_C4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.certificate_C5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.cast_fractional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.cast_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.rational_vertex_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.rational_optimal_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+PubLean05.real_optimal_values {m n : ℕ} (A : Fin m → Finset (Fin n)) (b : Fin m → ℤ) (x : Fin n → ℝ) (hm : m ≤ 6)
+  (box : PubLean05.RealBox x) (feas : PubLean05.RealFeasible A b x) :
+  ∃ y T,
+    PubLean05.Vertex A b y ∧
+      (PubLean05.RealOptimal A b fun i => ↑(y i)) ∧
+        PubLean05.CoverGood A b T ∧
+          (∀ (U : Finset (Fin n)), PubLean05.CoverGood A b U → T.card ≤ U.card) ∧
+            PubLean05.realMass (fun i => ↑(y i)) Finset.univ ≤ ↑T.card ∧
+              ↑T.card ≤ PubLean05.realMass (fun i => ↑(y i)) Finset.univ + 1 ∧
+                (m ≤ 5 → T.card = ⌈PubLean05.realMass (fun i => ↑(y i)) Finset.univ⌉₊) ∧
+                  (PubLean05.realMass (fun i => ↑(y i)) Finset.univ <
+                      ↑⌈PubLean05.realMass (fun i => ↑(y i)) Finset.univ⌉₊ →
+                    T.card = ⌈PubLean05.realMass (fun i => ↑(y i)) Finset.univ⌉₊)
+PubLean05.real_vertex_classification {m n : ℕ} (A : Fin m → Finset (Fin n)) (b : Fin m → ℤ) (x : Fin n → ℝ) (hm : m ≤ 6)
+  (vert : PubLean05.RealVertex A b x) :
+  ∃ q,
+    (fun i => ↑(q i)) = x ∧
+      PubLean05.Vertex A b q ∧
+        ((¬∃ T,
+              T.card = ⌈PubLean05.mass (PubLean05.resX q) Finset.univ⌉₊ ∧
+                PubLean05.CoverGood (PubLean05.resA A q) (PubLean05.resB A b q) T) →
+          PubLean05.mass (PubLean05.resX q) Finset.univ = ↑⌈PubLean05.mass (PubLean05.resX q) Finset.univ⌉₊ ∧
+            PubLean05.ResidualClass (PubLean05.resA A q) (PubLean05.resB A b q) (PubLean05.resX q)
+              ⌈PubLean05.mass (PubLean05.resX q) Finset.univ⌉₊)
+PubLean05.rational_vertex_cast {m n : ℕ} (A : Fin m → Finset (Fin n)) (b : Fin m → ℤ) (q : Fin n → ℚ)
+  (vert : PubLean05.Vertex A b q) : PubLean05.RealVertex A b fun i => ↑(q i)
+PubLean05.rational_optimal_cast {m n : ℕ} (A : Fin m → Finset (Fin n)) (b : Fin m → ℤ) (q : Fin n → ℚ)
+  (ho : PubLean05.RatOptimal A b q) : PubLean05.RealOptimal A b fun i => ↑(q i)
+PubLean05.sharp_gap :
+  PubLean05.RatOptimal PubLean05.sharpA PubLean05.sharpB PubLean05.sharpX ∧
+    ∃ T,
+      PubLean05.CoverGood PubLean05.sharpA PubLean05.sharpB T ∧
+        (∀ (U : Finset (Fin 4)), PubLean05.CoverGood PubLean05.sharpA PubLean05.sharpB U → T.card ≤ U.card) ∧
+          ↑T.card - PubLean05.mass PubLean05.sharpX Finset.univ = 1
+PubLean05.certificate_P4 : PubLean05.RepCertificate PubLean05.repP4A PubLean05.repP4B (1 / 2) 2 PubLean05.P4Rows
+PubLean05.certificate_P6 : PubLean05.RepCertificate PubLean05.repP6A PubLean05.repP6B (1 / 3) 2 PubLean05.P6Rows
+PubLean05.certificate_P6dual :
+  PubLean05.RepCertificate PubLean05.repP6dualA PubLean05.repP6dualB (2 / 3) 4 PubLean05.P6DualRows
+PubLean05.certificate_C1 : PubLean05.RepCertificate PubLean05.repC1A PubLean05.repC1B (1 / 2) 3 (PubLean05.CRows 0)
+PubLean05.certificate_C2 : PubLean05.RepCertificate PubLean05.repC2A PubLean05.repC2B (1 / 2) 3 (PubLean05.CRows 1)
+PubLean05.certificate_C3 : PubLean05.RepCertificate PubLean05.repC3A PubLean05.repC3B (1 / 2) 3 (PubLean05.CRows 2)
+PubLean05.certificate_C4 : PubLean05.RepCertificate PubLean05.repC4A PubLean05.repC4B (1 / 2) 3 (PubLean05.CRows 3)
+PubLean05.certificate_C5 : PubLean05.RepCertificate PubLean05.repC5A PubLean05.repC5B (1 / 2) 3 (PubLean05.CRows 4)

@@ -1,0 +1,160 @@
+import PubLean04Local
+import PubLean04Normalize
+import PubLean04CertBase
+import PubLean04CertTile0
+import PubLean04CertTile1
+import PubLean04CertTile2
+import PubLean04CertTile3
+import PubLean04CertTile4
+import PubLean04CertTile5
+import PubLean04CertTile6
+import PubLean04CertTile7
+import PubLean04CertTile8
+import PubLean04Classifier
+import PubLean04RepChecks
+import PubLean04Universal
+#print axioms PubLean02.domino_pool_card
+#print axioms PubLean02.domino_pool_complete
+#print axioms PubLean02.color_options_complete
+#print axioms PubLean02.cube_tiling_count
+#print axioms PubLean02.cube_tilings_exact
+#print axioms PubLean02.two_colors_per_domino
+#print axioms PubLean02.local_remaining_in_pool
+#print axioms PubLean02.colored_mem
+#print axioms PubLean02.colored_card
+#print axioms PubLean02.base_card_le_two
+#print axioms PubLean02.base_in_choices
+#print axioms PubLean02.base_remaining_union
+#print axioms PubLean02.normalized_in_local_graph_pool
+#print axioms PubLean02.other_of_card_two
+#print axioms PubLean02.triangle_intersections
+#print axioms PubLean02.intersecting_family
+#print axioms PubLean02.neighbors_card
+#print axioms PubLean02.center_not_neighbor
+#print axioms PubLean02.star_red_rounding
+#print axioms PubLean02.star_rounding
+#print axioms PubLean02.two_disjoint_edges
+#print axioms PubLean02.normalize_two_edges
+#print axioms PubLean02.base_vec_exact
+#print axioms PubLean02.tile_vec_exact
+#print axioms PubLean02.cover_of_list
+#print axioms PubLean02.cert0_cover
+#print axioms PubLean02.cert0_valid
+#print axioms PubLean02.cert0_exists
+#print axioms PubLean02.cert9_cover
+#print axioms PubLean02.cert9_valid
+#print axioms PubLean02.cert9_exists
+#print axioms PubLean02.cert18_cover
+#print axioms PubLean02.cert18_valid
+#print axioms PubLean02.cert18_exists
+#print axioms PubLean02.cert27_cover
+#print axioms PubLean02.cert27_valid
+#print axioms PubLean02.cert27_exists
+#print axioms PubLean02.cert1_cover
+#print axioms PubLean02.cert1_valid
+#print axioms PubLean02.cert1_exists
+#print axioms PubLean02.cert10_cover
+#print axioms PubLean02.cert10_valid
+#print axioms PubLean02.cert10_exists
+#print axioms PubLean02.cert19_cover
+#print axioms PubLean02.cert19_valid
+#print axioms PubLean02.cert19_exists
+#print axioms PubLean02.cert28_cover
+#print axioms PubLean02.cert28_valid
+#print axioms PubLean02.cert28_exists
+#print axioms PubLean02.cert2_cover
+#print axioms PubLean02.cert2_valid
+#print axioms PubLean02.cert2_exists
+#print axioms PubLean02.cert11_cover
+#print axioms PubLean02.cert11_valid
+#print axioms PubLean02.cert11_exists
+#print axioms PubLean02.cert20_cover
+#print axioms PubLean02.cert20_valid
+#print axioms PubLean02.cert20_exists
+#print axioms PubLean02.cert29_cover
+#print axioms PubLean02.cert29_valid
+#print axioms PubLean02.cert29_exists
+#print axioms PubLean02.cert3_cover
+#print axioms PubLean02.cert3_valid
+#print axioms PubLean02.cert3_exists
+#print axioms PubLean02.cert12_cover
+#print axioms PubLean02.cert12_valid
+#print axioms PubLean02.cert12_exists
+#print axioms PubLean02.cert21_cover
+#print axioms PubLean02.cert21_valid
+#print axioms PubLean02.cert21_exists
+#print axioms PubLean02.cert30_cover
+#print axioms PubLean02.cert30_valid
+#print axioms PubLean02.cert30_exists
+#print axioms PubLean02.cert4_cover
+#print axioms PubLean02.cert4_valid
+#print axioms PubLean02.cert4_exists
+#print axioms PubLean02.cert13_cover
+#print axioms PubLean02.cert13_valid
+#print axioms PubLean02.cert13_exists
+#print axioms PubLean02.cert22_cover
+#print axioms PubLean02.cert22_valid
+#print axioms PubLean02.cert22_exists
+#print axioms PubLean02.cert31_cover
+#print axioms PubLean02.cert31_valid
+#print axioms PubLean02.cert31_exists
+#print axioms PubLean02.cert5_cover
+#print axioms PubLean02.cert5_valid
+#print axioms PubLean02.cert5_exists
+#print axioms PubLean02.cert14_cover
+#print axioms PubLean02.cert14_valid
+#print axioms PubLean02.cert14_exists
+#print axioms PubLean02.cert23_cover
+#print axioms PubLean02.cert23_valid
+#print axioms PubLean02.cert23_exists
+#print axioms PubLean02.cert32_cover
+#print axioms PubLean02.cert32_valid
+#print axioms PubLean02.cert32_exists
+#print axioms PubLean02.cert6_cover
+#print axioms PubLean02.cert6_valid
+#print axioms PubLean02.cert6_exists
+#print axioms PubLean02.cert15_cover
+#print axioms PubLean02.cert15_valid
+#print axioms PubLean02.cert15_exists
+#print axioms PubLean02.cert24_cover
+#print axioms PubLean02.cert24_valid
+#print axioms PubLean02.cert24_exists
+#print axioms PubLean02.cert33_cover
+#print axioms PubLean02.cert33_valid
+#print axioms PubLean02.cert33_exists
+#print axioms PubLean02.cert7_cover
+#print axioms PubLean02.cert7_valid
+#print axioms PubLean02.cert7_exists
+#print axioms PubLean02.cert16_cover
+#print axioms PubLean02.cert16_valid
+#print axioms PubLean02.cert16_exists
+#print axioms PubLean02.cert25_cover
+#print axioms PubLean02.cert25_valid
+#print axioms PubLean02.cert25_exists
+#print axioms PubLean02.cert34_cover
+#print axioms PubLean02.cert34_valid
+#print axioms PubLean02.cert34_exists
+#print axioms PubLean02.cert8_cover
+#print axioms PubLean02.cert8_valid
+#print axioms PubLean02.cert8_exists
+#print axioms PubLean02.cert17_cover
+#print axioms PubLean02.cert17_valid
+#print axioms PubLean02.cert17_exists
+#print axioms PubLean02.cert26_cover
+#print axioms PubLean02.cert26_valid
+#print axioms PubLean02.cert26_exists
+#print axioms PubLean02.cert35_cover
+#print axioms PubLean02.cert35_valid
+#print axioms PubLean02.cert35_exists
+#print axioms PubLean02.group_exists
+#print axioms PubLean02.graph_pool_has_certificate
+#print axioms PubLean02.normalized_colored_classification
+#print axioms PubLean02.rep_edges
+#print axioms PubLean02.rep_obstructs
+#print axioms PubLean02.rep_color_counts
+#print axioms PubLean02.rep_colors_distinct
+#print axioms PubLean02.rep_balanced_kernel
+#print axioms PubLean02.relabel_kernel_zero
+#print axioms PubLean02.relabel_colored
+#print axioms PubLean02.central_colored_classification
+#print axioms PubLean03.central_obstruction_classification

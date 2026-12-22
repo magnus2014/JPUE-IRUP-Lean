@@ -1,0 +1,74 @@
+'PubLean04B.mass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.mass_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.mass_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.neigh_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.neigh_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.gram_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.weight_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.sum_neigh_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.weighted_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.isolated_iff_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.isolated_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.sum_row_cards_at_isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.isolate_forces_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.common_row_excludes_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.sum_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.rowRelation_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.rowRelation_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.two_isolates_row_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.no_isolates_of_row_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.matching_of_no_isolates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.matching_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.peripheral_six_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.incidence_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.row_rank_of_column_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.peripheral_six_weights_column_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.peripheral_four_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.degree_at_most_one_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.sum_row_cards_at_isolate_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.peripheral_five_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.matching_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.normalize_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.normalize_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.one_pair_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.paired_row_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.choices_filter_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.choose0_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.choose1_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.choose2_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.cycle_group0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.cycle_group1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.cycle_group2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.cycle_group3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.cycle_group4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.cycle_group5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.cycle_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.pair_occurrence_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.paired_row_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.row_inj_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.count_pair_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.normalized_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.row_card_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.row_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.row_image_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.reverse_to_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.peripheral_six_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean04B.peripheral_four_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+PubLean04B.peripheral_four_classification (U : Fin 4 → Finset PubLean04B.R) (x : Fin 4 → ℚ)
+  (card : ∀ (i : Fin 4), (U i).card = 3) (inj : Function.Injective U)
+  (meet : ∀ (i j : Fin 4), i ≠ j → (U i ∩ U j).Nonempty) (pos : ∀ (i : Fin 4), 0 < x i)
+  (total : PubLean04B.mass x Finset.univ = 2)
+  (rows : ∀ (r : PubLean04B.R), PubLean04B.mass x (PubLean04B.row U r) = 1) :
+  (x = fun x => 1 / 2) ∧ Finset.image (PubLean04B.row U) Finset.univ = Finset.powersetCard 2 Finset.univ
+PubLean04B.peripheral_five_impossible (U : Fin 5 → Finset PubLean04B.R) (x : Fin 5 → ℚ)
+  (card : ∀ (i : Fin 5), (U i).card = 3) (inj : Function.Injective U)
+  (meet : ∀ (i j : Fin 5), i ≠ j → (U i ∩ U j).Nonempty) (pos : ∀ (i : Fin 5), 0 < x i)
+  (total : PubLean04B.mass x Finset.univ = 2)
+  (rows : ∀ (r : PubLean04B.R), PubLean04B.mass x (PubLean04B.row U r) = 1) : False
+PubLean04B.peripheral_six_classification (U : PubLean04B.V → Finset PubLean04B.R) (x : PubLean04B.V → ℚ)
+  (card : ∀ (i : PubLean04B.V), (U i).card = 3) (inj : Function.Injective U)
+  (meet : ∀ (i j : PubLean04B.V), i ≠ j → (U i ∩ U j).Nonempty) (pos : ∀ (i : PubLean04B.V), 0 < x i)
+  (total : PubLean04B.mass x Finset.univ = 2) (rows : ∀ (r : PubLean04B.R), PubLean04B.mass x (PubLean04B.row U r) = 1)
+  (rank : PubLean04B.ColKernelZero U) :
+  (x = fun x => 1 / 3) ∧ ∃ p, Finset.image (PubLean04B.row fun j => U (p j)) Finset.univ = PubLean04B.forwardRows

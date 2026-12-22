@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite this public preprint and its formalization using the following metadata. Independent review pending."
+title: "JPUE-IRUP-Lean: Integer Rounding for Binary Covering with at Most Six Constraints"
+type: software
+authors:
+  - family-names: Laurence
+    given-names: Martin
+version: 0.1.0-preprint
+date-released: 2026-12-22
+repository-code: "https://github.com/magnus2014/JPUE-IRUP-Lean"
+abstract: "Lean 4 formalization of exact additive integrality gap one for bounded binary covering with at most six constraints and classification of eight residual obstructions. Independent review pending."
+keywords:
+  - Lean 4
+  - integer programming
+  - integer round-up property
+  - formal verification
+  - binary covering
+preferred-citation:
+  type: unpublished
+  title: "Integer Rounding for Binary Covering with at Most Six Constraints: The Sharp Additive Gap and Eight Residual Obstructions"
+  authors:
+    - family-names: Laurence
+      given-names: Martin

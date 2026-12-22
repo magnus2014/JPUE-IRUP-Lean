@@ -1,0 +1,66 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+Codes de sortie observés sur sources finales (compilations séparées).
+PubLean02 EXIT_CODE=0
+PubLean03Count EXIT_CODE=0
+PubLean03 EXIT_CODE=0
+PubLean04Rank EXIT_CODE=0
+PubLean04Matching EXIT_CODE=0
+PubLean04Paving EXIT_CODE=0
+PubLean04Profiles EXIT_CODE=0
+PubLean04Local EXIT_CODE=0
+PubLean04Normalize EXIT_CODE=0
+PubLean04CertBase EXIT_CODE=0
+PubLean04CertTile0 EXIT_CODE=0
+PubLean04CertTile1 EXIT_CODE=0
+PubLean04CertTile2 EXIT_CODE=0
+PubLean04CertTile3 EXIT_CODE=0
+PubLean04CertTile4 EXIT_CODE=0
+PubLean04CertTile5 EXIT_CODE=0
+PubLean04CertTile6 EXIT_CODE=0
+PubLean04CertTile7 EXIT_CODE=0
+PubLean04CertTile8 EXIT_CODE=0
+PubLean04Classifier EXIT_CODE=0
+PubLean04RepChecks EXIT_CODE=0
+PubLean04Universal EXIT_CODE=0
+PubLean04BAlgebra EXIT_CODE=0
+PubLean04BIsolation EXIT_CODE=0
+PubLean04BRank EXIT_CODE=0
+PubLean04BBridge EXIT_CODE=0
+PubLean04BSmall EXIT_CODE=0
+PubLean04BNormalize EXIT_CODE=0
+PubLean04BReconstruct EXIT_CODE=0
+PubLean04BUniversal EXIT_CODE=0
+PubLean05Packing EXIT_CODE=0
+PubLean05Cover EXIT_CODE=0
+PubLean05Peripheral EXIT_CODE=0
+PubLean05Reduce EXIT_CODE=0
+PubLean05Residual EXIT_CODE=0
+PubLean05IRUP5 EXIT_CODE=0
+PubLean05CentralGraph EXIT_CODE=0
+PubLean05Central EXIT_CODE=0
+PubLean05System EXIT_CODE=0
+PubLean05PackBridge EXIT_CODE=0
+PubLean05Master EXIT_CODE=0
+PubLean05Classification EXIT_CODE=0
+PubLean05Vertex EXIT_CODE=0
+PubLean05Optimum EXIT_CODE=0
+PubLean05Real EXIT_CODE=0
+PubLean05RealVertex EXIT_CODE=0
+PubLean05Rationalize EXIT_CODE=0
+PubLean05Representatives EXIT_CODE=0
+PubLean05Final EXIT_CODE=0
+PubLean05Distinct EXIT_CODE=0
+PubLean05Audit EXIT_CODE=0
+PubLean05AuditExtra EXIT_CODE=0
+PubLean05AuditDistinct EXIT_CODE=0
+178 contrôles nouveaux #print axioms, tous propext, Classical.choice, Quot.sound.
+04A-2 recompilé dans cette session ; 04B compilé précédemment, sources et fichiers .olean conservés, sources comparées octet par octet.
+Chronologie observée (horloge de compilation, Paris UTC+1):
+2026-12-22T19:49:02.112662988+01:00 — MASTER_EXIT=0 (valeur rationnelle).
+2026-12-22T19:51:24.133241510+01:00 — classification au sommet rationnel.
+2026-12-22T19:53:03.853289683+01:00 — valeur réelle.
+2026-12-22T19:55:08.543163577+01:00 — rationalité et classification de tout sommet réel.
+2026-12-22T19:55:54.096670829+01:00 — huit certificats de représentants dans le modèle unifié.
+2026-12-22T19:57:05.299226288+01:00 — converse de vertex rationnel vers réel, et écart réel atteint.
+2026-12-22T19:57:44.278300780+01:00 — distinction certifiée des cinq graphes centraux.

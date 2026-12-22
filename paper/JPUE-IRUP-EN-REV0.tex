@@ -1,0 +1,243 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\mass}[2]{#1(#2)}
+\title{Integer Rounding for Binary Covering with at Most Six Constraints\\
+\large The Sharp Additive Gap and Eight Residual Obstructions}
+\author{Martin Laurence}
+\date{22 December 2026\\\small Public preprint --- Independent review pending}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider feasible covering systems with binary coefficient matrices, integer right-hand sides, unit upper bounds and a uniform cardinality objective. With at most five inequalities, the integer optimum is the ceiling of the real optimum; the five-constraint threshold follows from a known packing result. With at most six inequalities, we establish the sharp additive integrality gap of one, including exact ceiling rounding whenever the real optimum is nonintegral. We classify the eight residual obstruction types obtained by fixing the integral coordinates of a vertex. The peripheral classification uses the intersections of triplet columns, and the central classification uses a domino tiling of the three-dimensional cube. A companion Lean development formalizes the real-valued optimum theorem, rationality of real vertices, the residual necessity theorem, and realizability and optimality of the eight representatives. The development is compiled locally; independent recompilation and scientific review are pending. This preprint makes no claim of bibliographic priority.
+\end{abstract}
+
+\section{Setting and results}
+Let $A\in\{0,1\}^{m\times n}$, $b\in\Z^m$, and suppose
+\[
+ P=\{x\in[0,1]^n:Ax\ge b\}\ne\varnothing.
+\]
+Write $\tau_R=\min_{x\in P}\sum_jx_j$ and
+$\tau_Z=\min_{x\in P\cap\{0,1\}^n}\sum_jx_j$.
+For a set $S\subseteq[n]$, put $x(S)=\sum_{j\in S}x_j$.
+A row is denoted $S:c$, meaning $x(S)\ge c$. All-one is feasible by monotonicity, so the integer minimum exists.
+
+\begin{theorem}[Value theorem]\label{thm:value}
+For a feasible system as above,
+\[
+\begin{aligned}
+m\le5&\implies \tau_Z=\ceil{\tau_R},\\
+m\le6&\implies 0\le\tau_Z-\tau_R\le1,\\
+m\le6,\ \tau_R\notin\Z&\implies\tau_Z=\ceil{\tau_R}.
+\end{aligned}
+\]
+The additive bound one is attained.
+\end{theorem}
+
+\begin{theorem}[Residual classification]\label{thm:class}
+At a vertex of $P$, fix the integral coordinates and subtract their contributions from the right-hand sides. Let $f$ be the number of remaining variables and $\alpha$ their total mass. If the residual system has no binary feasible solution of cardinality $h=\ceil{\alpha}$, and $m\le6$, then $m=6$, $\alpha=h$, and the residual rows are one of the eight forms in Table~\ref{tab:reps}, up to variable and row permutations. The remaining coordinates are uniform. Conversely, each listed system occurs at an optimal vertex and has integer optimum exactly one greater than its real optimum.
+\end{theorem}
+
+The classification is \emph{residual}, not a classification of global instances: a binary global optimum may change coordinates that were fixed at a fractional vertex. A residual obstruction need not force a global gap.
+
+The integer round-up property has a substantial literature, including \cite{BaumTrotter,Orlin}. Additive gaps in integer programming are considered, for example, in \cite{EHPS}. In the present bounded binary-covering setting the five-constraint statement follows from the packing lemma of Cimpoea\c{s}, Nasernejad, Qureshi and Toledo \cite[Lemma 3.1]{CNQT}. We give its equality argument explicitly. The exact six-constraint gap and residual forms are distinct questions. Prior-art review remains open; familiar configurations such as $K_4$ and red/blue split-graph obstructions are not claimed as new.
+
+\section{Reduction to a fractional residual system}
+Choose an optimal vertex. Restrict its active equations to the $f$ strictly fractional coordinates. These equations have column rank $f$: a nonzero common kernel direction supported on those coordinates would permit two sufficiently small opposite perturbations preserving the active rows and all strict inequalities, contrary to extremality. Hence $f\le m$.
+
+For completeness, the formal development also establishes the existence and rationality of vertices. Over $\Q$, a nonzero active-kernel direction can be signed so as not to increase the objective, and advanced to the first positive event (a coordinate reaching a bound or a new inequality becoming active). The number of fractional coordinates cannot increase and the number of active rows cannot decrease; at least one improves. Finite descent produces a vertex. A vertex is uniquely determined by the sets of zero and unit coordinates and its active rows. The finitely many possible signatures therefore yield an attained rational optimum. Real feasible points admit rational feasible approximations from above, by monotonicity and the density of $\Q$ in $\R$. The rational optimum is thus also a real optimum.
+
+At an arbitrary real vertex, the active and fixed-coordinate equations form an injective rational coefficient matrix. A rational left inverse, cast to $\R$, expresses the vertex in terms of its rational right-hand side. Every such vertex is rational. Conversely, a rational vertex is a real vertex: the rational left inverse also excludes a nonzero real kernel direction.
+
+After fixing the integral coordinates, write $x\in(0,1)^f$ for the remaining feasible vector. If $f=0$, there is nothing to round. Put $h=\ceil{\alpha}$, $\alpha=x([f])$. The case $h=f$ is automatic. If $h<f$, define
+\[
+ z=x+\theta(\mathbf1-x),\qquad
+ \theta=\frac{h-\alpha}{f-\alpha}.
+\]
+Then $z\in(0,1)^f$, $z\ge x$, and $z([f])=h$. If $\alpha<h$, every coordinate increases strictly. The case $h=1$ is automatic because every positive-demand row must have support $[f]$ and demand one. If $h=f-1$, every row with nonempty support $S$ has demand at most $|S|-1$ by strict fractionality; any set of cardinality $f-1$ is feasible.
+
+Thus a residual obstruction requires $2\le h\le f-2$. For $f\le6$ the peripheral cases are $h=2$ or $f-h=2$, and the only remaining case is $f=6,h=3$.
+
+\section{Peripheral packing and equality}
+\begin{lemma}[Weight-two packing equality, adapted from \cite{CNQT}]\label{lem:packing}
+Let $B$ be binary with $m\le6$ rows, integer capacities $d$, and $\lambda\in(0,1)^f$ with $\sum_i\lambda_i=2$ and $B\lambda\le d$. If no pair of distinct columns respects the capacities, then $m=6$, every capacity is one, every column has exactly three ones, all pairs of columns intersect, and $B\lambda=\mathbf1$.
+\end{lemma}
+\begin{proof}
+A zero-capacity row has no nonzero column entry by positivity; a row of capacity at least two cannot reject a pair. Restrict the supports $U_i$ of the columns to capacity-one rows. Every pair $U_i,U_j$ intersects. Summing the loads of the rows in $U_i$ gives
+\[
+ |U_i|\ge\sum_j\lambda_j|U_i\cap U_j|
+ \ge 2+(|U_i|-1)\lambda_i.
+\]
+Nonemptiness and strict positivity imply $|U_i|\ge3$. Consequently
+\[
+ 6\le\sum_i\lambda_i|U_i|\le |\{r:d_r=1\}|\le6.
+\]
+Every inequality is tight. Positivity forces all support cardinalities to be three, and every capacity-one row is saturated.
+\end{proof}
+
+If $h=2$, use $B=J-A$, $d=2\mathbf1-b$ and $\lambda=z$, where $J$ is the all-one matrix. If $f-h=2$, use $B=A$, $d=A\mathbf1-b$ and $\lambda=\mathbf1-z$. Both transformations are exact at the target cardinality. A feasible pair of columns of the packing matrix would give a feasible residual selection (the pair or its complement, respectively).
+
+Lemma~\ref{lem:packing} implies all covering rows are tight at $z$ and have nonempty support. If $\alpha<h$ this is impossible, because $x$ was already feasible and $z$ strictly increases every coordinate. Therefore $\alpha=h$ in the peripheral obstruction case. In particular at most five rows never suffice for such an obstruction, proving the first assertion of Theorem~\ref{thm:value} after the reduction above.
+
+The packing columns have full column rank. For $B=A$ this follows from the residual rank. For $B=J-A$, every column of $B$ has sum three, and $Bv=0$ implies $\sum_i v_i=0$, hence $Av=0$. The columns are distinct.
+
+\subsection{The intersection graph}
+Let $G$ have the triplet columns as vertices, with $ij$ an edge if their intersection has size two. Since distinct triplets meet in one or two points, their Gram matrix is
+\[
+ B^\top B=2I+J+A_G.
+\]
+The saturation identity and total mass give
+\begin{equation}\label{eq:gram}
+ 2\lambda_i+\sum_{j\sim i}\lambda_j=1.
+\end{equation}
+In particular $\lambda_i\le1/2$. Let $t_i=1/2-\lambda_i$. Then $t_i\in[0,1/2)$,
+$\sum_i t_i=f/2-2$, and
+\[
+ 2t_i+\sum_{j\sim i}t_j=\deg(i)/2.
+\]
+The left side is at most $t_i+f/2-2<(f-3)/2$. Hence $\deg(i)\le f-4$.
+
+For $f=4$, every vertex is isolated and every $\lambda_i=1/2$. Each row contains precisely two columns, and each of the six pairs occurs once. This determines P4.
+
+For $f=5$, degrees are at most one. Isolated columns have weight $1/2$ and the endpoints of an edge have weight $1/3$. Some column must have weight $1/2$ since $5/3<2$. The three rows containing this column include every other column exactly once, by isolation. They consequently have seven incidences in total. Yet each can contain at most two columns, since it contains a half-weight column and every other weight is at least $1/3$. This is a contradiction.
+
+For $f=6$, an isolated column would have weight $1/2$. Its three rows partition the other five incidences into three nonempty groups of weight $1/2$. One group must be a singleton, giving a second isolated column of weight $1/2$. Call their supports $U_i,U_j$. They intersect once, and their common row contains no third column. Define a row coefficient vector
+\[
+ y_r=\begin{cases}
+ 1,&r\in U_i\triangle U_j,\\
+ -2,&\text{otherwise}.
+ \end{cases}
+\]
+For each of the two isolated columns, the three coefficients sum to zero. Any other column intersects each isolated column once, never at the common row, and its remaining incidence lies outside their union. Its coefficients also sum to zero. This nonzero row relation contradicts full column rank of the square matrix.
+
+No vertex is therefore isolated. Summing \eqref{eq:gram} yields
+$\sum_i\deg(i)\lambda_i=2=\sum_i\lambda_i$. Since every degree is at least one and all weights are positive, every degree is one. The graph is a perfect matching of three pairs, and the two equations on each edge force $\lambda_i=1/3$.
+
+Each of the six rows now has three incidences. Each matched pair occurs together twice; hence every row contains exactly one complete matched pair. Between two different pairs, the four cross-pair incidences must occur exactly once. Each linking row accounts for two of them, so exactly two rows link any pair of pairs. These must have a common orientation: a row containing $A$ and a point of $B$, and a row containing $B$ and a point of $A$, would repeat a cross-pair incidence. Each pair is the source of exactly two rows, so the quotient on three pairs is an oriented triangle cycle. Its two orientations are isomorphic by exchange of two pairs. The resulting packing configuration gives P6 and its complementary-cardinality counterpart P6$'$ under the two transformations above.
+
+\section{Central obstruction masses}
+Suppose $f=6,h=3$, and first assume $\alpha<3$. Delete rows that reject no triplet. Strict feasibility and cardinality-three rejection leave only types
+$2:1,3:1,3:2,4:2$, where the first entry is support size.
+Indeed, a positive demand is at most two, strictly below the support size, and a triplet misses at most three points.
+
+A high row $S:2$ of support three gives a feasible triplet $S$: a demand-two row meeting $S$ in at most one point would imply
+$x(S\cup U)\ge4-x(S\cap U)>3$, impossible; a demand-one row disjoint from $S$ would give mass at least three. Thus no high row survives an obstruction.
+
+Represent a row of type $2:1$ by a blue edge and a row of type $4:2$ by a red edge on its complementary pair. A blue edge must meet a chosen triplet, while a red edge must not be contained in it. Each edge forbids four of the twenty triplets. A low row of type $3:1$ forbids only its complementary triplet. Hence at least five colored edges are necessary.
+
+With five edges and a single low row, suppose first that two disjoint edges exist. Complete them to three pairs. Their eight transversals satisfy the two selected edges. Each of the other three edges rules out at most two of these transversals, and the low row at most one. A feasible triplet survives. Otherwise the five distinct underlying edges form a star: a pairwise intersecting family of two-element sets is a star or a subset of a triangle. Opposite colors on the same pair cannot occur, since the blue requirement is $x_i+x_j\ge1$ whereas the red one is $x_i+x_j\le\alpha-2<1$. If the star has $u$ red edges, it has at least $\binom{u}{2}+\binom{5-u}{2}\ge4$ admissible triplets, before the single low row. Again one survives. We are left with at most six colored edges and no low row.
+
+\begin{lemma}[Strict potential rounding]\label{lem:potential}
+On six vertices, suppose $\sum_i d_i=0$ and blue and red edges satisfy respectively $d_i+d_j>0$ and $d_i+d_j<0$. If there are at most nine colored edges, some triplet meets every blue edge and contains no red edge. Nine is sharp.
+\end{lemma}
+\begin{proof}
+Sort the potentials decreasingly and try the first three vertices. If this triplet fails, a blue edge is contained in the last three vertices or a red edge in the first three. Inversion of all signs and exchange of colors reduces the latter case to the former. It implies $d_4+d_5>0$, so every pair among the first five vertices has positive sum. Every pair containing the sixth has negative sum, since the other four vertices can be split into two positive pairs. Thus all blue edges lie among the first five and every red edge contains the sixth. Choose three of the first five by omitting a pair not blue; one of the ten pairs is available. The ten-edge blue $K_5$ with isolated sixth vertex and potentials $(1,1,1,1,1,-5)$ shows sharpness.
+\end{proof}
+
+Interpolate to mass three and let $d_i=z_i-1/2$. All useful rows become strict, giving the hypotheses of Lemma~\ref{lem:potential}. We obtain a triplet, a contradiction. Thus a central obstruction also forces $\alpha=3$.
+
+\section{Uniformity and central colored graphs}
+At a central obstruction, all six rows are active and independent because the six variables are strictly fractional. Every row must reject a triplet; otherwise removing it leaves at most five rows, which admit a triplet by the already proved five-constraint statement and monotonic completion.
+
+If a high row $S:2$ exists, the triplet $S$ satisfies every demand-two row and every demand-one row that meets it. No admissible triplet means that its complementary low row $S^c:1$ must exist. Two distinct such complementary pairs would give a linear dependence between four rows. Thus there is at most one high-low complementary pair.
+
+Let $L$ be the low triplet in this pair. There are nine candidate triplets using one point of $L$ and two of $L^c$. Any active even row corresponds to a pair of mass one, crossing the cut $L,L^c$: two points of $L$ weigh less than one, and two of $L^c$ more than one. Its blue or red constraint forbids exactly two of the nine candidates. Another low triplet must intersect $L$ in at least two points: intersection one would force the sixth point to have mass greater than one, and disjointness contradicts total mass three. It forbids at most one candidate. The four remaining rows therefore forbid at most eight candidates, a contradiction.
+
+Without a high row, any low triplet $L$ itself satisfies the other low rows and all even rows, by the same intersection and crossing properties. This too is impossible. All rows are thus even, and the uniform vector $1/2$ satisfies their independent equalities. This proves uniformity.
+
+\subsection{Three canonical pairs}
+Use the blue and red representation of the six even constraints. For the uncolored graph, the kernel of its unsigned incidence matrix assigns opposite values at adjacent vertices. Its dimension equals the number of bipartite components, isolated vertices included. The original matrix differs rowwise by complementation, so its full rank implies at most one such component.
+
+There are two disjoint edges: otherwise the underlying graph is a star, which permits a triplet as above (one color has at most three edges), or a triangle with at least three isolated vertices, contradicting the rank condition. A perfect matching is impossible, since at most three remaining constraints can forbid at most six of its eight transversals.
+
+Fix two disjoint edges, with the remaining two vertices forming a third pair. The eight transversals are the vertices of a cube. The four remaining constraints must tile these vertices by four disjoint dominoes: each forbids at most two transversals, and all eight must be forbidden. Across each coordinate cut the number of crossing dominoes is even. The directional profiles are consequently $(4,0,0)$ and $(2,2,0)$.
+
+The parallel profile is impossible. If the four constraints link the two matched pairs, the other two vertices are isolated. If they link a matched and the unmatched pair, the other matched pair is an edge component. The crossing edges cannot include two disjoint edges, which would complete a perfect matching, so they form a star. Together with the internal matched edge this four-vertex subgraph has either a bipartite component or an isolated vertex. The extra edge component then violates the rank condition.
+
+The mixed profile has a central pair $A$, and opposite slices of the cube tiled along different directions. Let $B,C$ be the peripheral pairs. Each slice gives two edges between $A$ and its peripheral pair, with three possible types: RR, BB or mixed M. To forbid the transversal containing $a_i,b_j$, one must use either the red edge $a_i b_j$ or the blue edge $a_{1-i}b_{1-j}$. Thus the three types exhaust the possibilities up to interchange of the peripheral endpoints. Their conditions when $A$ is empty or full are:
+\[
+\begin{array}{c|cc}
+ & A\text{ empty}& A\text{ full}\\\hline
+\mathrm{RR}&\text{none}&\text{peripheral pair empty}\\
+\mathrm{BB}&\text{peripheral pair full}&\text{none}\\
+\mathrm{M}&\text{one chosen}&\text{one omitted}
+\end{array}
+\]
+When $A$ contains only the vertex indexing the forbidden slice, RR requires the peripheral pair empty, BB full, and M is impossible. When $A$ contains only the other vertex, the block imposes no condition.
+
+If $A$ is unmatched, $B,C$ are the internal edges. When $B$ is blue, choosing all of $B$ and one vertex of $C$ with $A$ empty is admissible unless block $AC$ is BB; when $B$ is red, choosing all of $A$ and one vertex of $C$ with $B$ empty is admissible unless $AC$ is RR. The exchanged argument fixes $AB$. The surviving graphs are C2, C5 (two monochromatic disjoint triangles) and C3 (oppositely colored triangles sharing their central vertex).
+
+If $A$ is matched, by duality at cardinality three take its edge blue; $B$ is matched and $C$ unmatched. Taking $A$ full, $C$ empty and a singleton of $B$ satisfies the constraints unless $AB$ is RR. If $B$ were red, the forbidden vertex for $AB$, $B$ empty and $C$ full would be feasible. Thus $B$ is blue. If $AC$ is RR, the other vertex of $A$, $B$ full and $C$ empty would be feasible. Consequently $AC$ is BB or M, giving C1 or C3. Color exchange yields C4 and C3. This proves necessity of C1--C5.
+
+The Lean development uses the same rank and transversal reduction, followed by a kernel-certified table of 576 local colored configurations rather than a global enumeration of matrices. This gives explicit permutations to the five representatives.
+
+\section{Completion, witnesses and exact value}
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}c c l c c@{}}
+\toprule
+Type & $(f,h)$ & Row supports: demands & Uniform value & Integer opt.\\\midrule
+P4 & $(4,2)$ & $12:1,13:1,14:1,23:1,24:1,34:1$ & $1/2$ & 3\\
+P6 & $(6,2)$ & $346:1,345:1,256:1,156:1,124:1,123:1$ & $1/3$ & 3\\
+P6$'$ & $(6,4)$ & $125:2,126:2,134:2,234:2,356:2,456:2$ & $2/3$ & 5\\
+C1 & $(6,3)$ & $12:1,13:1,14:1,2345:2,2346:2,56:1$ & $1/2$ & 4\\
+C2 & $(6,3)$ & $12:1,13:1,23:1,45:1,46:1,56:1$ & $1/2$ & 4\\
+C3 & $(6,3)$ & $12:1,13:1,45:1,2346:2,2356:2,1456:2$ & $1/2$ & 4\\
+C4 & $(6,3)$ & $12:1,13:1,2345:2,2346:2,2356:2,1456:2$ & $1/2$ & 4\\
+C5 & $(6,3)$ & $1234:2,1235:2,1236:2,1456:2,2456:2,3456:2$ & $1/2$ & 4\\
+\bottomrule
+\end{tabular}
+\caption{Eight representatives of the residual obstruction classes. Coordinates here are numbered from one; the formal sources use zero-based indices and, for P6/P6$'$, an isomorphic cycle orientation.}
+\label{tab:reps}
+\end{table}
+
+The peripheral forms have no feasible selection of cardinal $h$ by their intersecting packing columns. C1 is a mixed triangle with its blue base and three blue leaves at the center: choosing the center is inconsistent with the triangle, and omitting it requires four choices. C2 requires two vertices in each blue triangle. C3 forces its shared center both chosen and omitted. C4 and C5 are the color-exchanged complements at cardinality three. The central forms are distinct under ordinary permutations by their numbers of blue edges, respectively $4,6,3,2,0$. The peripheral forms differ in dimension or target cardinality.
+
+Each representative has a feasible selection of cardinality $h+1$. For P4 and P6$'$ any single omission works; for P6 at most six of the twenty triplets are forbidden. For each central form, at cardinality four a demand-two row of size four is automatic, and one can omit any pair not blue.
+
+The real optimum of each row system is $h$. Uniform coordinates attain it, and nonnegative dual multipliers with $A^\top y=\mathbf1$ certify its lower bound. In the table's row order, they are $1/3$ throughout for P4, P6, P6$'$ and C3; $1/2$ throughout for C2; $1/4$ throughout for C5; for C1, $1/3$ on the first five rows and $2/3$ on the last; for C4, $1/4$ on the first five and $1/2$ on the last. The right-hand side weighted sum is $h$. Full column rank of these matrices, the integer obstructions and the feasible selections of cardinality $h+1$ are all certified in the unified Lean model.
+
+The preceding arguments prove Theorems~\ref{thm:value} and~\ref{thm:class}: either the residual ceiling is attainable, or the residual mass is itself integral and needs at most one extra coordinate. Reintroducing the fixed coordinates adds the same integer cost. P4 attains gap one. The applications to asymmetric Hamming balls and local lattice rounding in the French research manuscript are not included in the certified claims of this article.
+
+\section{Formal verification and reproduction}
+The accompanying source archive pins Lean 4.19.0 (commit \texttt{6caaee842e94}) and Mathlib v4.19.0 (commit \texttt{c44e0c8ee63ca166450922a373c7409c5d26b00b}). It includes original numbered packages, compilation scripts, source hashes and axiom-report logs. Table~\ref{tab:lean} maps the mathematical claims to formal declarations.
+
+\begin{table}[htbp]
+\small\centering
+\begin{tabular}{@{}p{0.43\linewidth}p{0.52\linewidth}@{}}
+\toprule
+Mathematical result & Lean declaration (namespace \texttt{PubLean05}, unless noted)\\\midrule
+Packing equality and peripheral mass & \texttt{packing\_equality}, \texttt{peripheral\_forward\_mass}, \texttt{peripheral\_backward\_mass}\\
+Vertex reduction, active rank & \texttt{reduced\_exists}, \texttt{residual\_dimension}\\
+Five-row ceiling rounding & \texttt{rounding\_five}\\
+Strict central rounding & \texttt{central\_noninteger\_rounding}\\
+Real existence and values & \texttt{real\_optimal\_values}\\
+Rationality and full residual necessity & \texttt{real\_vertex\_is\_rational}, \texttt{real\_vertex\_classification}\\
+Eight representatives & \texttt{certificate\_P4}, \texttt{certificate\_P6}, \texttt{certificate\_P6dual}, \texttt{certificate\_C1}--\texttt{certificate\_C5}\\
+Real representatives and sharpness & \texttt{representative\_real}, \texttt{real\_sharp\_gap}\\
+Distinct central forms & \texttt{central\_representatives\_distinct}\\
+\bottomrule
+\end{tabular}
+\caption{Main formal declarations. The Lean source is the authoritative statement of their precise hypotheses.}
+\label{tab:lean}
+\end{table}
+
+The final package includes 20 new modules and 178 axiom checks in addition to the earlier modules. The checks report only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; no user-supplied axioms, \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide} occur in the delivered proofs. Finite local checks use kernel-verified \texttt{decide}; no assertion of exhaustively testing general integer programs is involved.
+
+\paragraph{Verification status.} The construction and local compilations were completed on 22 December 2026. A separate static integrity and theorem-statement audit has been reported. Independent compilation and human mathematical and bibliographic review remain pending. The archive is intended to make that review reproducible. This work was developed with substantial assistance from the AI assistants V\'ega and Deneb, including mathematical reasoning, critique, Lean implementation and drafting. Martin Laurence is the human research lead and author responsible for the release.
+
+\begin{thebibliography}{9}
+\bibitem{BaumTrotter} S.~Baum and L.~E. Trotter Jr., Integer rounding for polymatroid and branching optimization problems, 1981. \href{https://doi.org/10.1137/0602044}{doi:10.1137/0602044}.
+\bibitem{Orlin} J.~B. Orlin, A polynomial algorithm for integer programming covering problems satisfying the integer round-up property, 1982. \href{https://doi.org/10.1007/BF01581039}{doi:10.1007/BF01581039}.
+\bibitem{EHPS} F.~Eisenbrand, N.~H\"ahnle, D.~P\'alv\"olgyi and G.~Shmonin, Testing additive integrality gaps, 2010. \href{https://doi.org/10.1137/1.9781611973075.98}{doi:10.1137/1.9781611973075.98}.
+\bibitem{CNQT} M.~Cimpoea\c{s}, M.~Nasernejad, A.~A. Qureshi and J.~T. Toledo, Persistence of square-free monomial ideals in six variables, arXiv:2612.01065v1, 1 December 2026, Lemma 3.1. \url{https://arxiv.org/html/2612.01065v1}. 
+\end{thebibliography}
+\end{document}

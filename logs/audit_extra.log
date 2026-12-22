@@ -1,0 +1,35 @@
+'PubLean05.representative_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PubLean05.real_sharp_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PubLean05.real_vertex_classification {m n : ℕ} (A : Fin m → Finset (Fin n)) (b : Fin m → ℤ) (x : Fin n → ℝ) (hm : m ≤ 6)
+  (vert : PubLean05.RealVertex A b x) :
+  ∃ q,
+    (fun i => ↑(q i)) = x ∧
+      PubLean05.Vertex A b q ∧
+        ((¬∃ T,
+              T.card = ⌈PubLean05.mass (PubLean05.resX q) Finset.univ⌉₊ ∧
+                PubLean05.CoverGood (PubLean05.resA A q) (PubLean05.resB A b q) T) →
+          PubLean05.mass (PubLean05.resX q) Finset.univ = ↑⌈PubLean05.mass (PubLean05.resX q) Finset.univ⌉₊ ∧
+            PubLean05.ResidualClass (PubLean05.resA A q) (PubLean05.resB A b q) (PubLean05.resX q)
+              ⌈PubLean05.mass (PubLean05.resX q) Finset.univ⌉₊)
+PubLean05.real_optimal_values {m n : ℕ} (A : Fin m → Finset (Fin n)) (b : Fin m → ℤ) (x : Fin n → ℝ) (hm : m ≤ 6)
+  (box : PubLean05.RealBox x) (feas : PubLean05.RealFeasible A b x) :
+  ∃ y T,
+    PubLean05.Vertex A b y ∧
+      (PubLean05.RealOptimal A b fun i => ↑(y i)) ∧
+        PubLean05.CoverGood A b T ∧
+          (∀ (U : Finset (Fin n)), PubLean05.CoverGood A b U → T.card ≤ U.card) ∧
+            PubLean05.realMass (fun i => ↑(y i)) Finset.univ ≤ ↑T.card ∧
+              ↑T.card ≤ PubLean05.realMass (fun i => ↑(y i)) Finset.univ + 1 ∧
+                (m ≤ 5 → T.card = ⌈PubLean05.realMass (fun i => ↑(y i)) Finset.univ⌉₊) ∧
+                  (PubLean05.realMass (fun i => ↑(y i)) Finset.univ <
+                      ↑⌈PubLean05.realMass (fun i => ↑(y i)) Finset.univ⌉₊ →
+                    T.card = ⌈PubLean05.realMass (fun i => ↑(y i)) Finset.univ⌉₊)
+PubLean05.real_sharp_gap :
+  (PubLean05.RealOptimal PubLean05.sharpA PubLean05.sharpB fun i => ↑(PubLean05.sharpX i)) ∧
+    ∃ T,
+      PubLean05.CoverGood PubLean05.sharpA PubLean05.sharpB T ∧
+        (∀ (U : Finset (Fin 4)), PubLean05.CoverGood PubLean05.sharpA PubLean05.sharpB U → T.card ≤ U.card) ∧
+          ↑T.card - PubLean05.realMass (fun i => ↑(PubLean05.sharpX i)) Finset.univ = 1
+PubLean05.representative_real {n : ℕ} (A : Fin 6 → Finset (Fin n)) (b : Fin 6 → ℤ) (u : ℚ) (h : ℕ)
+  (C : Finset (Finset (Fin n) × ℤ)) (cert : PubLean05.RepCertificate A b u h C) :
+  (PubLean05.RealVertex A b fun x => ↑u) ∧ PubLean05.RealOptimal A b fun x => ↑u
